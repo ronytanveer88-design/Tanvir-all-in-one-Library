@@ -12,10 +12,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Restore Master Pro HTML asset
+      - name: Use uploaded Lyric Studio Pro HTML asset
         run: |
-          mkdir -p app/src/main/assets
-          base64 -d app/src/main/assets/index.html.gz.b64 | gzip -d > app/src/main/assets/index.html
           test -s app/src/main/assets/index.html
 
       - name: Set up JDK 17
